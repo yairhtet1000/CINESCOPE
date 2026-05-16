@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineScope | Movie Discovery</title>
+    <style>
+      :root {
+        --bg: #0e0e0f;
+        --surface: #16171a;
+        --surface-soft: #1d1f24;
+        --text: #f5f7fa;
+        --muted: #a9b0bb;
+        --accent: #f5c518;
+        --accent-deep: #c79d12;
+        --border: #2a2d33;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 20% 0%, #2a2410 0%, transparent 30%),
+          radial-gradient(circle at 85% 10%, #2a1d0d 0%, transparent 35%),
+          var(--bg);
+        min-height: 100vh;
+      }
+
+      .wrap {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 28px 20px 36px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .logo {
+        background: var(--accent);
+        color: #111;
+        font-weight: 800;
+        border-radius: 8px;
+        padding: 8px 12px;
+        letter-spacing: 0.5px;
+      }
+
+      .tagline {
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #191c21 0%, #101114 70%);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+      }
+
+      .hero h1 {
+        margin: 0 0 8px;
+        font-size: 2rem;
+      }
+
+      .hero p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+
+      .search-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 0.8fr 0.7fr auto;
+        gap: 10px;
+      }
+
+      .field,
+      .select,
+      .btn {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        min-height: 46px;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+      }
+
+      .field,
+      .select {
+        background: #111318;
+        color: var(--text);
+      }
+
+      .field::placeholder {
+        color: #7f8793;
+      }
+
+      .btn {
+        background: var(--accent);
+        color: #111;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 140ms ease,
+          background 140ms ease;
+      }
+
+      .btn:hover {
+        background: #ffd74e;
+        transform: translateY(-1px);
+      }
+
+      .section-head {
+        margin: 26px 0 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      .count {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        grid-auto-rows: 1fr;
+        gap: 14px;
+      }
+
+      .card {
+        background: linear-gradient(
+          160deg,
+          var(--surface-soft),
+          var(--surface)
+        );
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 15px;
+        min-height: 292px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .title-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .title-row h3 {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.3;
+        min-height: 2.72em;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .movie-link {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .movie-link:hover {
+        color: var(--accent);
+      }
+
+      .rating {
+        color: #161514;
+        background: var(--accent);
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.86rem;
+        padding: 4px 10px;
+        white-space: nowrap;
+      }
+
+      .meta {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.35;
+        min-height: 1.2em;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .meta b {
+        color: #d6dbe2;
+      }
+
+      .overview {
+        margin-top: 12px;
+        color: #d6dbe2;
+        font-size: 0.92rem;
+        line-height: 1.45;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .empty {
+        padding: 20px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+
+      @media (max-width: 900px) {
+        .search-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="brand">
+        <div class="logo">CINESCOPE</div>
+        <div class="tagline">
+          Discover movies with precision search and richer recommendations.
+        </div>
+      </div>
+
+      <section class="hero">
+        <h1>Find Movies Like IMDb, Tailored to Your Query</h1>
+        <p>
+          Use one search bar with a filter scope. Keep filter as <b>all</b> to
+          search across title, cast, director, genres, keywords, and overview.
+        </p>
+
+        <form method="POST" class="search-grid">
+          <input
+            class="field"
+            type="text"
+            name="query"
+            value="{{ form.query }}"
+            placeholder="Search movies, actors, keywords, plots..."
+          />
+
+          <select class="select" name="search_filter">
+            {% for f in filters %}
+            <option value="{{ f }}" {% if form.search_filter == f %}selected{% endif %}>{{ f|title }}</option>
+            {% endfor %}
+          </select>
+
+          <input
+            class="field"
+            type="number"
+            min="0"
+            max="10"
+            step="0.1"
+            name="min_rating"
+            value="{{ form.min_rating }}"
+            placeholder="Min rating"
+          />
+
+          <button class="btn" type="submit">Search</button>
+        </form>
+      </section>
+
+      {% if error_message %}
+      <div class="empty">{{ error_message }}</div>
+      {% endif %}
+
+      <div class="section-head">
+        <h2>Results</h2>
+        <span class="count">{{ results|length }} matches</span>
+      </div>
+
+      {% if results %}
+      <section class="grid">
+        {% for movie in results %}
+        <article class="card">
+          <div class="title-row">
+            <h3>
+              <a
+                class="movie-link"
+                href="{{ url_for('movie_detail', movie_id=movie.id) }}"
+                >{{ movie.title or 'Untitled' }}</a
+              >
+            </h3>
+            <span class="rating">{{ movie.vote_average or 'N/A' }}</span>
+          </div>
+
+          <div class="meta">
+            <b>Genres:</b> {% if movie.genres is iterable and movie.genres is
+            not string %}{{ movie.genres|join(', ') }}{% else %}{{ movie.genres
+            or 'N/A' }}{% endif %}
+          </div>
+          <div class="meta"><b>Director:</b> {{ movie.director or 'N/A' }}</div>
+          <div class="meta">
+            <b>Cast:</b> {% if movie.cast is iterable and movie.cast is not
+            string %}{{ movie.cast|join(', ') }}{% else %}{{ movie.cast or 'N/A'
+            }}{% endif %}
+          </div>
+          <p class="overview">
+            {{ movie.overview or 'No overview available.' }}
+          </p>
+        </article>
+        {% endfor %}
+      </section>
+      {% else %}
+      <div class="empty">
+        No results yet. Try a movie title or leave filter on "all" for broad
+        search.
+      </div>
+      {% endif %}
+
+      <div class="section-head">
+        <h2>You May Also Like</h2>
+        <span class="count">Based on your top result</span>
+      </div>
+
+      {% if recommendations %}
+      <section class="grid">
+        {% for movie in recommendations %}
+        <article class="card">
+          <div class="title-row">
+            <h3>
+              <a
+                class="movie-link"
+                href="{{ url_for('movie_detail', movie_id=movie.id) }}"
+                >{{ movie.title or 'Untitled' }}</a
+              >
+            </h3>
+            <span class="rating">{{ movie.vote_average or 'N/A' }}</span>
+          </div>
+          <div class="meta">
+            <b>Genres:</b> {% if movie.genres is iterable and movie.genres is
+            not string %}{{ movie.genres|join(', ') }}{% else %}{{ movie.genres
+            or 'N/A' }}{% endif %}
+          </div>
+          <div class="meta"><b>Director:</b> {{ movie.director or 'N/A' }}</div>
+          <div class="meta">
+            <b>Cast:</b> {% if movie.cast is iterable and movie.cast is not
+            string %}{{ movie.cast|join(', ') }}{% else %}{{ movie.cast or 'N/A'
+            }}{% endif %}
+          </div>
+          <p class="overview">
+            <b>Overview:</b> {{ movie.overview or 'No overview available.' }}
+          </p>
+        </article>
+        {% endfor %}
+      </section>
+      {% else %}
+      <div class="empty">
+        Recommendations will appear once a search returns at least one movie.
+      </div>
+      {% endif %}
+    </main>
+  </body>
+</html>

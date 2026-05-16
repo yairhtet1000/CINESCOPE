@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ movie.title or 'Movie Details' }} | CineScope</title>
+    <style>
+      :root {
+        --bg: #0e0e0f;
+        --surface: #16171a;
+        --surface-soft: #1d1f24;
+        --text: #f5f7fa;
+        --muted: #a9b0bb;
+        --accent: #f5c518;
+        --border: #2a2d33;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 20% 0%, #2a2410 0%, transparent 30%),
+          radial-gradient(circle at 85% 10%, #2a1d0d 0%, transparent 35%),
+          var(--bg);
+      }
+
+      .wrap {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 24px 20px 36px;
+      }
+
+      .topbar {
+        margin-bottom: 16px;
+      }
+
+      .back {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .hero {
+        background: linear-gradient(
+          160deg,
+          var(--surface-soft),
+          var(--surface)
+        );
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+      }
+
+      .title {
+        margin: 0 0 8px;
+        font-size: 2rem;
+      }
+
+      .meta-line {
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+
+      .rating {
+        display: inline-block;
+        background: var(--accent);
+        color: #161514;
+        border-radius: 999px;
+        font-weight: 700;
+        padding: 5px 11px;
+        margin-right: 8px;
+      }
+
+      .overview {
+        margin: 12px 0 0;
+        color: #d6dbe2;
+        line-height: 1.5;
+      }
+
+      .panel {
+        margin-top: 18px;
+        background: linear-gradient(
+          160deg,
+          var(--surface-soft),
+          var(--surface)
+        );
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: 1.2rem;
+      }
+
+      .fields {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        border-top: 1px solid var(--border);
+      }
+
+      .field-key,
+      .field-val {
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .field-key {
+        color: var(--muted);
+        text-transform: capitalize;
+      }
+
+      .field-val {
+        color: var(--text);
+        word-break: break-word;
+      }
+
+      @media (max-width: 900px) {
+        .fields {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="topbar">
+        <a class="back" href="{{ url_for('index') }}">&larr; Back to Search</a>
+      </div>
+
+      <section class="hero">
+        <h1 class="title">{{ movie.title or 'Untitled Movie' }}</h1>
+
+        <div class="meta-line">
+          <span class="rating">{{ movie.vote_average or 'N/A' }}</span>
+        </div>
+
+        {% if movie.genres %}
+        <div class="meta-line"><b>Genres:</b> {{ movie.genres }}</div>
+        {% endif %} {% if movie.cast %}
+        <div class="meta-line"><b>Cast:</b> {{ movie.cast }}</div>
+        {% endif %} {% if movie.director %}
+        <div class="meta-line"><b>Director:</b> {{ movie.director }}</div>
+        {% endif %}
+
+        <p class="overview">{{ movie.overview or 'No overview available.' }}</p>
+      </section>
+
+      <section class="panel">
+        <h2>All Dataset Fields</h2>
+        <div class="fields">
+          {% for key, value in movie.display_fields %}
+          <div class="field-key">{{ key.replace('_', ' ') }}</div>
+          <div class="field-val">{{ value }}</div>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
